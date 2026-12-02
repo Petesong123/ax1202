@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>원/달러 환율 10년 차트</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#111827;--sub:#6b7280;--line:#e5e7eb;--ac:#2563eb;--ac2:#dbe7ff;--up:#dc2626;--dn:#2563eb;--band:rgba(37,99,235,.12);color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1020;--card:#141b2f;--tx:#e8ecf6;--sub:#93a0bd;--line:#26304a;--ac:#6ea0ff;--ac2:#1d2a4d;--up:#ff7b7b;--dn:#78a6ff;--band:rgba(110,160,255,.14);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1020;--card:#141b2f;--tx:#e8ecf6;--sub:#93a0bd;--line:#26304a;--ac:#6ea0ff;--ac2:#1d2a4d;--up:#ff7b7b;--dn:#78a6ff;--band:rgba(110,160,255,.14);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:28px 18px 40px}
+h1{font-size:24px;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--sub);font-size:14px;margin:0 0 20px}
+.home{display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;padding:10px 18px;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:12px;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.04);transition:transform .12s,background .12s}
+.home:hover{background:var(--ac2);transform:translateY(-1px)}
+.home:active{transform:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 4px 18px rgba(0,0,0,.04)}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.crumb{font-size:17px;font-weight:700}
+.back{border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;display:none}
+.back:hover{background:var(--ac2)}
+.hint{margin-left:auto;font-size:12px;color:var(--sub)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.st{background:var(--bg);border-radius:12px;padding:10px 12px}
+.st small{display:block;color:var(--sub);font-size:11px;margin-bottom:3px}
+.st b{font-size:16px}
+.chart{position:relative}
+svg{width:100%;height:auto;display:block;user-select:none}
+.hit{fill:transparent;cursor:pointer}
+.hit:hover{fill:var(--band)}
+.tip{position:absolute;pointer-events:none;background:var(--tx);color:var(--bg);font-size:12px;padding:7px 10px;border-radius:9px;white-space:nowrap;transform:translate(-50%,-110%);opacity:0;transition:opacity .08s}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer}
+.chip:hover{background:var(--ac2)}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.note{color:var(--sub);font-size:12px;margin-top:14px;line-height:1.6}
+.fade{animation:f .18s ease}@keyframes f{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}h1{font-size:20px}.hint{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="home" href="index.html">🏠 메인으로</a>
+<h1>원/달러 환율 추이 (2016–2026)</h1>
+<p class="sub">연도를 클릭하면 1~12월 월별 흐름을 바로 볼 수 있어요.</p>
+<div class="card">
+  <div class="top"><button class="back" id="back">← 전체 기간</button><span class="crumb" id="crumb"></span><span class="hint" id="hint"></span></div>
+  <div class="stats" id="stats"></div>
+  <div class="chart" id="chart"></div>
+  <div class="chips" id="chips"></div>
+  <p class="note">※ 2016~2025년은 월평균 근사치, 2026년 1~9월은 gdata.kr 월별 통계 기준입니다. 2026년 10월(≈1,335원)·11월(≈1,342원)은 일별 시세를 바탕으로 한 추정치예요. 정확한 수치는 한국은행 ECOS 등 공식 통계를 확인해 주세요.</p>
+</div>
+</div>
+<script>
+const D={2016:[1203,1214,1195,1144,1166,1170,1147,1116,1117,1133,1157,1177],
+2017:[1177,1146,1142,1131,1124,1128,1129,1131,1137,1131,1089,1085],
+2018:[1068,1082,1068,1067,1076,1086,1127,1122,1117,1135,1130,1118],
+2019:[1119,1124,1131,1152,1180,1166,1175,1206,1195,1180,1175,1167],
+2020:[1166,1195,1215,1224,1236,1204,1197,1189,1180,1137,1115,1087],
+2021:[1103,1109,1130,1118,1117,1127,1150,1165,1176,1176,1185,1186],
+2022:[1201,1198,1215,1244,1264,1274,1304,1316,1392,1424,1352,1281],
+2023:[1236,1274,1305,1325,1330,1290,1277,1320,1334,1350,1305,1303],
+2024:[1324,1330,1334,1366,1366,1380,1376,1355,1334,1366,1396,1440],
+2025:[1456,1447,1456,1426,1397,1368,1378,1390,1397,1425,1465,1470],
+2026:[1457,1449,1487,1487,1490,1527,1497,1406,1359,1335,1342]};
+const Y=Object.keys(D).map(Number);
+const avg=a=>a.reduce((s,v)=>s+v,0)/a.length;
+const fmt=v=>Math.round(v).toLocaleString('ko-KR');
+let year=null;
+const $=id=>document.getElementById(id);
+const W=800,H=340,P={l:56,r:16,t:16,b:34};
+
+function view(){
+  if(year===null){
+    return{labels:Y.map(y=>y+'년'),vals:Y.map(y=>avg(D[y])),lo:Y.map(y=>Math.min(...D[y])),hi:Y.map(y=>Math.max(...D[y])),keys:Y};
+  }
+  const m=D[year];
+  return{labels:m.map((_,i)=>(i+1)+'월'),vals:m,keys:m.map((_,i)=>i)};
+}
+function stats(v){
+  const mx=Math.max(...v.vals),mn=Math.min(...v.vals),mi=v.vals.indexOf(mx),ni=v.vals.indexOf(mn);
+  const ch=v.vals[v.vals.length-1]-v.vals[0],pc=ch/v.vals[0]*100;
+  const t=year===null?['전체 평균','최고 연평균','최저 연평균','2016→2026 변동']:['연 평균','최고 월','최저 월','1월→'+v.vals.length+'월 변동'];
+  const c=ch>=0?'var(--up)':'var(--dn)';
+  $('stats').innerHTML=
+   `<div class="st"><small>${t[0]}</small><b>${fmt(avg(v.vals))}원</b></div>`+
+   `<div class="st"><small>${t[1]}</small><b>${fmt(mx)}원</b> <small>${v.labels[mi]}</small></div>`+
+   `<div class="st"><small>${t[2]}</small><b>${fmt(mn)}원</b> <small>${v.labels[ni]}</small></div>`+
+   `<div class="st"><small>${t[3]}</small><b style="color:${c}">${ch>=0?'+':''}${fmt(ch)}원 (${pc.toFixed(1)}%)</b></div>`;
+}
+function draw(){
+  const v=view(),n=v.vals.length;
+  const all=v.lo?v.lo.concat(v.hi):v.vals;
+  let mn=Math.floor((Math.min(...all)-20)/50)*50,mx=Math.ceil((Math.max(...all)+20)/50)*50;
+  const iw=W-P.l-P.r,ih=H-P.t-P.b,cw=iw/n;
+  const X=i=>P.l+(i+.5)*cw,Yp=val=>P.t+ih-(val-mn)/(mx-mn)*ih;
+  let s=`<svg viewBox="0 0 ${W} ${H}" class="fade">`;
+  const step=(mx-mn)>400?100:50;
+  for(let g=mn;g<=mx;g+=step){const y=Yp(g);s+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${P.l-8}" y="${y+4}" text-anchor="end" font-size="11" fill="var(--sub)">${g.toLocaleString('ko-KR')}</text>`;}
+  v.labels.forEach((l,i)=>{s+=`<text x="${X(i)}" y="${H-10}" text-anchor="middle" font-size="12" fill="${v.keys[i]===year?'var(--ac)':'var(--sub)'}">${l}</text>`;});
+  if(v.lo){v.vals.forEach((_,i)=>{s+=`<line x1="${X(i)}" x2="${X(i)}" y1="${Yp(v.hi[i])}" y2="${Yp(v.lo[i])}" stroke="var(--ac)" stroke-opacity=".28" stroke-width="10" stroke-linecap="round"/>`;});}
+  const pts=v.vals.map((val,i)=>`${X(i)},${Yp(val)}`);
+  s+=`<path d="M${X(0)},${P.t+ih} L${pts.join(' L')} L${X(n-1)},${P.t+ih}Z" fill="var(--ac)" opacity=".08"/>`;
+  s+=`<path d="M${pts.join(' L')}" fill="none" stroke="var(--ac)" stroke-width="2.5" stroke-linejoin="round"/>`;
+  const hiI=v.vals.indexOf(Math.max(...v.vals)),loI=v.vals.indexOf(Math.min(...v.vals));
+  const R=i=>(i===hiI||i===loI)?7:(v.keys[i]===year?6:4.5);
+  const C=i=>i===hiI?'var(--up)':i===loI?'var(--dn)':'var(--card)';
+  const S=i=>i===hiI?'var(--up)':i===loI?'var(--dn)':'var(--ac)';
+  s+=`<circle cx="${W-120}" cy="9" r="5" fill="var(--up)"/><text x="${W-111}" y="13" font-size="11" fill="var(--sub)">최고</text><circle cx="${W-70}" cy="9" r="5" fill="var(--dn)"/><text x="${W-61}" y="13" font-size="11" fill="var(--sub)">최저</text>`;
+  v.vals.forEach((val,i)=>{s+=`<circle id="d${i}" cx="${X(i)}" cy="${Yp(val)}" r="${R(i)}" fill="${C(i)}" stroke="${S(i)}" stroke-width="2.5"/>`;});
+  v.vals.forEach((_,i)=>{s+=`<rect class="hit" data-i="${i}" x="${P.l+i*cw}" y="${P.t}" width="${cw}" height="${ih}" rx="8"/>`;});
+  s+='</svg>';
+  $('chart').innerHTML=s+'<div class="tip" id="tip"></div>';
+  const tip=$('tip');
+  $('chart').querySelectorAll('.hit').forEach(r=>{
+    const i=+r.dataset.i;
+    r.onmouseenter=()=>{const val=v.vals[i];
+      let t=`<b>${year===null?v.labels[i]+' 평균':year+'년 '+v.labels[i]}</b> ${fmt(val)}원${year===2026&&i>=9?' (추정)':''}`;
+      if(v.lo)t+=`<br>월별 ${fmt(v.lo[i])} ~ ${fmt(v.hi[i])}원`;
+      tip.innerHTML=t;tip.style.left=(X(i)/W*100)+'%';tip.style.top=(Yp(val)/H*100)+'%';tip.style.opacity=1;
+      const d=$('d'+i);d.setAttribute('r',7);};
+    r.onmouseleave=()=>{tip.style.opacity=0;const d=$('d'+i);d.setAttribute('r',R(i));};
+    r.onclick=()=>{if(year===null)go(v.keys[i]);};
+  });
+  stats(v);
+  $('crumb').textContent=year===null?'2016 – 2026 연평균':year+'년 월별 환율'+(D[year].length<12?' (1~'+D[year].length+'월)':'');
+  $('back').style.display=year===null?'none':'inline-block';
+  $('hint').textContent=year===null?'막대 = 연중 최저~최고 · 점/연도를 클릭하세요':'단위: 원/USD, 월평균';
+  $('chips').innerHTML=Y.map(y=>`<button class="chip${y===year?' on':''}" data-y="${y}">${y}</button>`).join('');
+  $('chips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>go(+b.dataset.y));
+}
+function go(y){year=y;draw();}
+$('back').onclick=()=>go(null);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&year!==null)go(null);});
+draw();
+</script>
+</body>
+</html>
