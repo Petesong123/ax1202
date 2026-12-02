@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기획문서 | 송창섭</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<style>
+:root{
+  --bg:#F4F6F8; --surface:#FFFFFF; --ink:#16212B; --muted:#586674; --line:#D8DFE5;
+  --steel:#1D4E77; --steel-dark:#133754; --signal:#C2410C; --tint:#E8EFF5;
+  --font:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0F161D; --surface:#17212B; --ink:#E7EDF2; --muted:#9AA8B5; --line:#2A3743;
+    --steel:#6FA8D6; --steel-dark:#9CC6E8; --signal:#F28B54; --tint:#1B2937;}
+}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--steel);outline-offset:3px;border-radius:6px}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;max-width:1040px}
+.brand{font-weight:700}
+.pager{display:flex;gap:6px}
+.pager a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:9px;background:var(--surface);font-size:14.5px;font-weight:600;transition:transform .08s,border-color .1s}
+.pager a:hover{border-color:var(--steel)}
+.pager a:active{transform:scale(.95)}
+.pager a.here{background:var(--steel);border-color:var(--steel);color:#fff;pointer-events:none}
+@media (prefers-color-scheme:dark){.pager a.here{color:#0F161D}}
+main{padding:40px 0 64px}
+#doc{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:40px 44px}
+#doc h1{font-size:clamp(26px,4.4vw,36px);line-height:1.3;letter-spacing:-.03em;font-weight:800;margin-bottom:12px}
+#doc h2{font-size:21px;letter-spacing:-.02em;margin:40px 0 14px;padding-top:28px;border-top:1px solid var(--line)}
+#doc h3{font-size:17px;margin:24px 0 8px}
+#doc p{margin:10px 0;color:var(--muted)}
+#doc h1+p{font-size:14.5px}
+#doc ul,#doc ol{margin:10px 0;padding-left:22px;color:var(--muted)}
+#doc li{margin:4px 0}
+#doc strong{color:var(--ink)}
+.tbl{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
+th,td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--tint);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td{color:var(--muted)}
+blockquote{margin:16px 0;padding:18px 22px;border-left:4px solid var(--steel);background:var(--tint);border-radius:0 12px 12px 0}
+blockquote p,blockquote ol,blockquote ul{color:var(--ink)}
+.tag{display:inline-block;padding:0 8px;margin-right:2px;border-radius:6px;font-size:13px;font-weight:700;line-height:1.7}
+.tag.fact{background:var(--tint);color:var(--steel)}
+.tag.prop{background:transparent;border:1px solid var(--steel);color:var(--steel)}
+.pending{color:var(--signal);font-weight:600}
+.err{padding:18px;border:1px solid var(--signal);border-radius:10px;color:var(--signal)}
+footer{padding:0 0 48px;text-align:center}
+footer a{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-weight:600;transition:transform .08s,border-color .1s}
+footer a:hover{border-color:var(--steel)}
+footer a:active{transform:scale(.96)}
+@media (max-width:640px){
+  #doc{padding:26px 18px;border-radius:12px}
+  .brand{display:none}
+  .nav .wrap{justify-content:center}
+}
+@media print{header.nav,footer{display:none}#doc{border:0;padding:0}body{background:#fff}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="index.html" class="brand">송창섭</a>
+    <nav class="pager" aria-label="프로젝트 이동">
+      <a href="index.html">홈</a>
+      <a href="1.html" class="here" aria-current="page">1</a>
+      <a href="2.html">2</a>
+      <a href="3.html">3</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap"><article id="doc" aria-live="polite">불러오는 중…</article></div>
+</main>
+
+<footer><a href="index.html">포트폴리오로 돌아가기</a></footer>
+
+<!-- 기획문서 원본(마크다운). 같은 폴더의 1.md가 있으면 그 파일을 우선 읽고, 없거나 열 수 없으면 이 내용을 씁니다. -->
+<script type="text/plain" id="md-src">
+# 민원처리 현황 시각화 개선 기획서(초안)
+
+내부 검토용 초안 | 작성일: 2026. 12. 2. | 담당 부서: 추가 확인 필요
+
+> 표기 원칙: **\[사실\]** 은 기획 메모에 근거한 내용, **\[제안\]** 은 작성 과정에서 구성한 내용입니다. 메모에 없는 사항은 "추가 확인 필요"로 표시하였으며 예산·일정·담당자·성과 수치는 기재하지 않았습니다. 본 문서는 교육용 합성자료를 바탕으로 작성되었습니다.
+
+## 1. 추진 배경
+
+- **\[사실\]** 부서별 민원 처리 현황을 월말마다 수작업으로 취합하고 있음
+- **\[제안\]** 취합·보고 과정의 업무 부담을 줄이고 현황을 일관된 기준으로 파악할 수 있는 체계 마련을 검토
+- 추진 근거(상위 계획·지침·요청 사항): 추가 확인 필요
+
+## 2. 현황 및 문제점
+
+| 구분 | 내용 | 구분 표기 |
+| --- | --- | --- |
+| 취합 방식 | 여러 파일에서 수치를 복사해 보고자료를 작성 | 사실 |
+| 집계 기준 | 부서별 기준이 조금씩 달라 재확인이 반복됨 | 사실 |
+| 가시성 | 긴급 민원과 장기 미처리 건을 한눈에 파악하기 어려움 | 사실 |
+| 규모·소요 | 대상 부서 수, 월별 소요 시간·인력, 사용 중인 파일·도구 | 추가 확인 필요 |
+
+## 3. 추진 목표
+
+**\[제안\]** 아래 목표는 메모의 아이디어를 목표 형태로 정리한 것이며, 정량 목표는 설정하지 않았습니다.
+
+1. 공통 입력 양식을 통한 집계 기준 통일
+2. 기본 KPI 자동 산출 및 시각화를 통한 현황 파악 효율화
+3. 긴급 민원·장기 미처리 건의 조기 식별
+
+정량 목표(시간 단축률, 정확도 등): 추가 확인 필요
+
+## 4. 주요 추진과제
+
+| 과제 | 내용(메모 기준) | 구체화 시 확인 사항 |
+| --- | --- | --- |
+| ① 공통 입력 양식 | 부서가 동일한 양식으로 입력 | 필수 입력 항목, 집계 기준 정의 |
+| ② 기본 KPI 자동 계산 | 기본 지표를 자동 산출 | KPI 항목과 산식 |
+| ③ 필터 | 부서·상태·긴급도별 조회 | 상태·긴급도 구분 체계, "장기 미처리" 기준 기간 |
+| ④ 월별 추이 차트 | 월 단위 변화 추이 표시 | 집계 기준일(접수·처리 시점 등) |
+
+**\[사실\]** 실제 개인정보는 대시보드에 표시하지 않는 것을 전제로 함
+
+## 5. 실행 절차
+
+**\[제안\]** 아래 단계는 일반적인 추진 순서를 따른 구조안이며 메모에 있는 내용이 아닙니다.
+
+| 단계 | 주요 내용 | 기간 | 담당 |
+| --- | --- | --- | --- |
+| 1. 요건 확정 | 지표·집계 기준·범위 합의 | 추가 확인 필요 | 추가 확인 필요 |
+| 2. 양식 설계 | 공통 입력 양식 확정 | 추가 확인 필요 | 추가 확인 필요 |
+| 3. 대시보드 구현 | KPI·필터·추이 차트 구현 | 추가 확인 필요 | 추가 확인 필요 |
+| 4. 시범 운영 | 일부 부서 적용 후 보완 | 추가 확인 필요 | 추가 확인 필요 |
+| 5. 확산·운영 | 전체 부서 적용 및 운영 | 추가 확인 필요 | 추가 확인 필요 |
+
+## 6. 기대효과
+
+**\[제안\]** 정량적 근거가 없어 정성적 효과로만 기술합니다.
+
+- 수작업 복사·취합 부담 완화 가능
+- 집계 기준 통일로 재확인 업무 감소 기대
+- 긴급·장기 미처리 건의 신속한 파악 가능
+
+## 7. 위험요인 및 대응방안
+
+| 위험요인 | 근거 | 대응 방향(제안) |
+| --- | --- | --- |
+| 개인정보 노출 | 사실(메모 제약) | 비식별·집계 데이터만 사용하도록 입력 양식 설계 |
+| 기존 시스템 영향 | 사실(변경은 별도 검토 필요) | 기존 시스템 변경 없이 가능한 범위로 우선 설계, 변경 필요 시 별도 검토 |
+| 부서 간 기준 불일치 | 사실(현재 기준이 상이) | 요건 확정 단계에서 기준 통일 협의 |
+| 그 외(예산 확보, 부서 협조, 운영 인력 등) | 해당 없음 | 추가 확인 필요 |
+
+## 8. 추가 확인사항
+
+| 구분 | 확인 필요 내용 |
+| --- | --- |
+| 일정 | 구축 일정, 단계별 기간 |
+| 예산 | 소요 예산, 재원 |
+| 조직 | 담당 부서, 운영 책임자 |
+| 범위 | 대상 부서·민원 유형, 기존 시스템 연계 여부 |
+| 지표 | KPI 항목·산식, 장기 미처리 기준, 긴급도 구분 |
+| 현황 | 현재 취합 소요 시간·인력, 사용 중인 파일·도구 |
+| 근거·성과 | 추진 근거, 정량 목표 설정 여부 |
+
+## 의사결정이 필요한 사항
+
+> **의사결정 요청**
+>
+> 1. **추진 여부 및 범위**: 대상 부서·민원 유형 확정 (추가 확인 필요)
+> 2. **담당 부서 및 운영 책임자 지정** (추가 확인 필요)
+> 3. **예산 및 구축 일정 확정** (추가 확인 필요)
+> 4. **지표 기준 확정**: KPI 항목·산식, "장기 미처리" 기준 기간, 긴급도 구분 체계
+> 5. **기존 시스템 연계 여부**: 변경이 필요한 경우 별도 검토 착수 여부
+> 6. **개인정보 처리 원칙**: 비식별·집계 데이터만 사용하는 방침의 공식 확정
+
+</script>
+
+<script>
+(function () {
+  const doc = document.getElementById("doc");
+
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  function inline(s) {
+    s = esc(s)
+      .replace(/\\([\[\]\\*_`|])/g, "$1")
+      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/`(.+?)`/g, "<code>$1</code>")
+      .replace(/\[사실\]/g, '<span class="tag fact">사실</span>')
+      .replace(/\[제안\]/g, '<span class="tag prop">제안</span>')
+      .replace(/추가 확인 필요/g, '<span class="pending">추가 확인 필요</span>');
+    return s;
+  }
+  const cells = (line) => line.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+
+  function render(src) {
+    const lines = src.replace(/\r/g, "").split("\n");
+    let out = "", i = 0;
+    while (i < lines.length) {
+      const ln = lines[i];
+      if (!ln.trim()) { i++; continue; }
+
+      let m;
+      if ((m = ln.match(/^(#{1,3})\s+(.*)/))) {
+        out += `<h${m[1].length}>${inline(m[2])}</h${m[1].length}>`; i++; continue;
+      }
+      if (/^\s*>/.test(ln)) {
+        const buf = [];
+        while (i < lines.length && /^\s*>/.test(lines[i])) { buf.push(lines[i].replace(/^\s*>\s?/, "")); i++; }
+        out += `<blockquote>${render(buf.join("\n"))}</blockquote>`; continue;
+      }
+      if (/^\s*\|/.test(ln) && /^\s*\|?\s*:?-{2,}/.test(lines[i + 1] || "")) {
+        const head = cells(ln); i += 2;
+        let rows = "";
+        while (i < lines.length && /^\s*\|/.test(lines[i])) {
+          rows += "<tr>" + cells(lines[i]).map((c) => `<td>${inline(c)}</td>`).join("") + "</tr>"; i++;
+        }
+        out += `<div class="tbl"><table><thead><tr>${head.map((c) => `<th>${inline(c)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>`;
+        continue;
+      }
+      if (/^\s*[-*]\s+/.test(ln) || /^\s*\d+\.\s+/.test(ln)) {
+        const ordered = /^\s*\d+\./.test(ln), tag = ordered ? "ol" : "ul", re = ordered ? /^\s*\d+\.\s+/ : /^\s*[-*]\s+/;
+        let items = "";
+        while (i < lines.length && re.test(lines[i])) { items += `<li>${inline(lines[i].replace(re, ""))}</li>`; i++; }
+        out += `<${tag}>${items}</${tag}>`; continue;
+      }
+      const buf = [];
+      while (i < lines.length && lines[i].trim() && !/^(#{1,3}\s|\s*>|\s*\||\s*[-*]\s|\s*\d+\.\s)/.test(lines[i])) { buf.push(lines[i]); i++; }
+      out += `<p>${inline(buf.join(" "))}</p>`;
+    }
+    return out;
+  }
+
+  function show(src) {
+    doc.innerHTML = render(src);
+    const h1 = doc.querySelector("h1");
+    if (h1) document.title = h1.textContent + " | 송창섭";
+  }
+
+  const embedded = document.getElementById("md-src").textContent.trim();
+  fetch("1.md", { cache: "no-cache" })
+    .then((r) => { if (!r.ok) throw 0; return r.text(); })
+    .then((t) => show(t))
+    .catch(() => {
+      try { show(embedded); }
+      catch (e) { doc.innerHTML = '<p class="err">문서를 표시하지 못했습니다. 1.md 파일을 확인해 주세요.</p>'; }
+    });
+})();
+</script>
+</body>
+</html>
